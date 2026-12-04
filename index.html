@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlobalPro — Professionals Without Borders</title>
+<style>
+:root{--bg:#E8E6E1;--card:#fff;--cream:#F3F0EA;--br:#A68A64;--gold:#C8B694;--h:#52493C;--tx:#6B6054;--t2:#867B6C;--ok:#7BA887;--wait:#B8A684;--off:#7A5F45;--on-br:#F3F0EA;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1915;--card:#2a2620;--cream:#352f27;--h:#F3F0EA;--tx:#d8d0c4;--t2:#a99e8e}}
+:root[data-theme="dark"]{--bg:#1c1915;--card:#2a2620;--cream:#352f27;--h:#F3F0EA;--tx:#d8d0c4;--t2:#a99e8e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{color:var(--h);margin:0 0 .4em;line-height:1.2}
+header{background:var(--br);color:var(--on-br);padding:14px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:.3px;flex:1}
+.logo small{display:block;font-weight:500;font-size:.72rem;opacity:.9}
+select,input,textarea{font:inherit;padding:11px 12px;border:1px solid var(--gold);border-radius:10px;background:var(--card);color:var(--h);width:100%}
+header select{width:auto}
+button,.b1,.b2{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;min-height:44px}
+.b1{background:var(--br);color:var(--on-br)}.b2{background:var(--gold);color:#3b3328;display:inline-flex;align-items:center;gap:6px}
+.nb{background:transparent;color:var(--on-br);border:1px solid var(--on-br)}
+.b1:hover,.b2:hover{filter:brightness(1.07)}
+.hero{padding:44px 20px 24px;text-align:center;max-width:820px;margin:auto}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+.tabs,.flt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:6px 16px}
+.chip{background:var(--cream);color:var(--h);border:1px solid var(--gold);padding:10px 16px;border-radius:999px;font-weight:600}
+.chip.on{background:var(--br);color:var(--on-br);border-color:var(--br)}
+main{max-width:1100px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--cream);border:1px solid var(--gold);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card.pro{border-width:2px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--br);color:var(--on-br);display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.st{color:var(--gold);letter-spacing:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.ver{color:var(--ok);font-weight:700;font-size:.85rem}
+.t2{color:var(--t2);font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.plans ul{padding-left:18px;margin:8px 0}
+.ov{position:fixed;inset:0;background:rgba(30,25,18,.6);display:grid;place-items:center;padding:12px;z-index:9;overflow:auto}
+.ov[hidden]{display:none}
+.box{background:var(--card);border-radius:18px;padding:22px;width:min(560px,100%);max-height:92vh;overflow:auto}
+.vid{position:relative;background:#1c1915;border-radius:12px;aspect-ratio:16/9;overflow:hidden;display:grid;place-items:center;color:#F3F0EA}
+.vid video{width:100%;height:100%;object-fit:cover}
+.pill{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;padding:2px 10px;border-radius:99px;font-size:.8rem}
+.ch{background:var(--cream);border-radius:10px;min-height:70px;max-height:140px;overflow:auto;padding:8px;margin:8px 0;font-size:.92rem}
+.stars button{background:none;font-size:1.8rem;padding:2px 6px;color:var(--gold);min-height:0}
+label.f{display:block;margin:8px 0 2px;font-size:.88rem;color:var(--t2)}
+footer{text-align:center;padding:28px 16px;color:var(--t2);font-size:.85rem}
+table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid var(--cream)}
+@media print{header,.flt,.tabs,button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🌐 GlobalPro<small id="sub"></small></div>
+  <button class="nb" id="bj"></button>
+  <button class="nb" id="ba"></button>
+  <select id="lg" aria-label="Language"></select>
+</header>
+<section class="hero"><h1 id="sub2"></h1><p class="t2" id="lead"></p></section>
+<div class="tabs" id="tabs"></div>
+<div class="flt" id="flt"></div>
+<main>
+  <div class="grid" id="grid"></div>
+  <h2 style="margin-top:40px" id="ph"></h2>
+  <div class="plans" id="plans"></div>
+</main>
+<footer id="ft"></footer>
+<div class="ov" id="m" hidden><div class="box" id="b"></div></div>
+
+<script>
+const LG=[['es','Español'],['en','English'],['pt','Português'],['fr','Français'],['de','Deutsch'],['it','Italiano'],['zh','中文'],['ja','日本語'],['ko','한국어'],['ar','العربية'],['ru','Русский'],['th','ไทย']];
+const T={
+es:["Profesionales sin fronteras","Todos","En línea","Mejor calificados","Más recientes","Profesional Verificado","Entrar a consulta","Agendar cita","Soy profesional","Admin","Planes","Salud y Medicina","Derecho y Leyes","Construcción e Ingeniería","Negocios y Finanzas","Servicios Varios","Finalizar y calificar"],
+en:["Professionals Without Borders","All","Online now","Top rated","Newest","Verified Professional","Enter consultation","Book appointment","I’m a professional","Admin","Plans","Health & Medicine","Law & Legal","Construction & Engineering","Business & Finance","Professional Services","Finish & rate"],
+pt:["Profissionais sem Fronteiras","Todos","Online agora","Mais bem avaliados","Mais recentes","Profissional Verificado","Entrar na consulta","Agendar consulta","Sou profissional","Admin","Planos","Saúde e Medicina","Direito e Leis","Construção e Engenharia","Negócios e Finanças","Serviços Profissionais","Finalizar e avaliar"],
+fr:["Des professionnels sans frontières","Tous","En ligne","Mieux notés","Plus récents","Professionnel vérifié","Entrer en consultation","Prendre rendez-vous","Je suis professionnel","Admin","Offres","Santé et Médecine","Droit et Lois","Construction et Ingénierie","Affaires et Finance","Services professionnels","Terminer et noter"],
+de:["Fachleute ohne Grenzen","Alle","Jetzt online","Am besten bewertet","Neueste","Verifizierter Experte","Beratung betreten","Termin buchen","Ich bin Experte","Admin","Tarife","Gesundheit und Medizin","Recht und Gesetz","Bau und Ingenieurwesen","Wirtschaft und Finanzen","Professionelle Dienste","Beenden und bewerten"],
+it:["Professionisti senza frontiere","Tutti","Online ora","Più votati","Più recenti","Professionista verificato","Entra in consulenza","Prenota","Sono un professionista","Admin","Piani","Salute e Medicina","Diritto e Leggi","Edilizia e Ingegneria","Business e Finanza","Servizi professionali","Termina e valuta"],
+zh:["无国界专业人士","全部","在线","评分最高","最新","已验证专业人士","进入咨询","预约","我是专业人士","管理员","套餐","健康与医疗","法律","建筑与工程","商业与金融","专业服务","结束并评分"],
+ja:["国境のないプロフェッショナル","すべて","オンライン","高評価","新着","認証済みプロ","相談に入る","予約する","専門家の方","管理","プラン","健康・医療","法律","建設・工学","ビジネス・金融","専門サービス","終了して評価"],
+ko:["국경 없는 전문가","전체","온라인","평점 높은 순","최신","인증된 전문가","상담 입장","예약하기","전문가 등록","관리자","요금제","건강·의료","법률","건설·공학","비즈니스·금융","전문 서비스","종료 및 평가"],
+ar:["محترفون بلا حدود","الكل","متصل الآن","الأعلى تقييمًا","الأحدث","محترف موثّق","دخول الاستشارة","حجز موعد","أنا محترف","المشرف","الباقات","الصحة والطب","القانون","البناء والهندسة","الأعمال والمالية","خدمات مهنية","إنهاء وتقييم"],
+ru:["Профессионалы без границ","Все","Онлайн","С лучшим рейтингом","Новые","Проверенный специалист","Войти в консультацию","Записаться","Я специалист","Админ","Тарифы","Здоровье и медицина","Право","Строительство и инженерия","Бизнес и финансы","Профессиональные услуги","Завершить и оценить"],
+th:["มืออาชีพไร้พรมแดน","ทั้งหมด","ออนไลน์","คะแนนสูงสุด","ใหม่ล่าสุด","ผู้เชี่ยวชาญที่ยืนยันแล้ว","เข้าห้องปรึกษา","นัดหมาย","ฉันเป็นผู้เชี่ยวชาญ","แอดมิน","แพ็กเกจ","สุขภาพและการแพทย์","กฎหมาย","ก่อสร้างและวิศวกรรม","ธุรกิจและการเงิน","บริการวิชาชีพ","จบและให้คะแนน"]};
+const ICON=['🏥','⚖️','🏗️','💼','🎨'];
+let P=[
+{n:'Elena Marín',a:0,s:'Cardiología',r:4.9,o:1,y:2024,pro:1},{n:'Tomás Rivas',a:0,s:'Psicología',r:4.7,o:0,y:2025},
+{n:'Ana Duarte',a:0,s:'Nutrición',r:4.8,o:1,y:2025},{n:'Lucía Fernández',a:1,s:'Derecho Familiar',r:4.9,o:1,y:2023,pro:1},
+{n:'Marcos Oliveira',a:1,s:'Derecho Laboral',r:4.6,o:0,y:2025},{n:'Sofía Chen',a:2,s:'Ingeniería Civil',r:4.8,o:1,y:2024},
+{n:'Daniel Roth',a:2,s:'Arquitectura',r:4.7,o:1,y:2026,pro:1},{n:'Carla Mendes',a:3,s:'Contabilidad',r:4.5,o:0,y:2024},
+{n:'Kenji Mori',a:3,s:'Asesoría Financiera',r:4.9,o:1,y:2023},{n:'Paul Lambert',a:3,s:'Marketing',r:4.4,o:1,y:2026},
+{n:'Amira Haddad',a:4,s:'Traducción',r:4.8,o:0,y:2025},{n:'Ivan Petrov',a:4,s:'Tecnología',r:4.7,o:1,y:2024,pro:1}];
+let PEND=[],area=-1,flt='all',lang='en',S=null;
+try{PEND=JSON.parse(localStorage.getItem('gp_pend')||'[]')}catch(e){}
+try{lang=localStorage.getItem('gp_lang')||''}catch(e){}
+if(!T[lang])lang=(navigator.language||'en').slice(0,2);
+if(!T[lang])lang='en';
+const $=id=>document.getElementById(id);
+const t=i=>T[lang][i];
+const x=(es,en)=>lang==='es'?es:en;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+const ini=n=>n.split(' ').map(w=>w[0]).slice(0,2).join('');
+
+function setLang(l){lang=l;try{localStorage.setItem('gp_lang',l)}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';draw()}
+function draw(){
+ $('lg').innerHTML=LG.map(([c,n])=>`<option value="${c}"${c===lang?' selected':''}>🌐 ${n}</option>`).join('');
+ $('sub').textContent=t(0);$('sub2').textContent=t(0);
+ $('lead').textContent=x('Encuentra profesionales verificados y consulta en línea, sin registrarte.','Find verified professionals and consult online, no sign-up needed.');
+ $('bj').textContent=t(8);$('ba').textContent='🔐 '+t(9);$('ph').textContent=t(10);
+ $('tabs').innerHTML=`<button class="chip${area<0?' on':''}" data-a="-1">${t(1)}</button>`+[0,1,2,3,4].map(i=>`<button class="chip${area===i?' on':''}" data-a="${i}">${ICON[i]} ${t(11+i)}</button>`).join('');
+ $('flt').innerHTML=[['all',1],['on',2],['top',3],['new',4]].map(([k,i])=>`<button class="chip${flt===k?' on':''}" data-f="${k}">${k==='on'?'🟢 ':''}${t(i)}</button>`).join('');
+ let L=P.map((p,i)=>({...p,i})).filter(p=>(area<0||p.a===area)&&(flt!=='on'||p.o));
+ if(flt==='top')L.sort((a,b)=>b.r-a.r);else if(flt==='new')L.sort((a,b)=>b.y-a.y);else L.sort((a,b)=>(b.pro||0)-(a.pro||0));
+ $('grid').innerHTML=L.map(p=>`<article class="card${p.pro?' pro':''}">
+  <div class="row"><div class="av">${esc(ini(p.n))}</div><div><h3 style="margin:0">${esc(p.n)}</h3><div class="t2">${ICON[p.a]} ${esc(p.s)}</div></div></div>
+  <div class="ver">✅ ${t(5)}${p.pro?' · ⭐':''}</div>
+  <div><span class="st">${stars(p.r)}</span> <span class="t2">${p.r.toFixed(1)}</span></div>
+  <div><span class="dot" style="background:var(${p.o?'--ok':'--off'})"></span>${p.o?'🟢 '+t(2):'🔴 Offline'}</div>
+  <div class="row"><button class="b1" data-v="${p.i}">${p.o?'🚪 '+t(6):'📅 '+t(7)}</button><button class="b2" data-p="${p.i}">👤</button></div></article>`).join('');
+ const F={es:['Anuncios visibles','Posición normal','Portafolio limitado','Estadísticas básicas'],en:['Ads shown','Standard ranking','Limited portfolio','Basic stats']};
+ const G={es:['Sin anuncios','Primero en su categoría','Portafolio ilimitado','Insignia “Profesional Destacado”','Estadísticas completas'],en:['No ads','Top of your category','Unlimited portfolio','“Featured Professional” badge','Full analytics']};
+ const f=F[lang]||F.en,g=G[lang]||G.en;
+ $('plans').innerHTML=`<div class="card"><h3>🆓 ${x('Básico','Basic')}</h3><div class="t2">${x('Gratis','Free')}</div><ul>${f.map(s=>'<li>'+s+'</li>').join('')}</ul></div>
+ <div class="card pro"><h3>⭐ Pro</h3><div class="t2">${x('Mensual / Anual','Monthly / Yearly')}</div><ul>${g.map(s=>'<li>'+s+'</li>').join('')}</ul></div>`;
+ $('ft').textContent='© 2026 GlobalPro — '+t(0)+' · '+x('Perfiles de demostración','Demo profiles');
+}
+function ov(h){$('b').innerHTML=h;$('m').hidden=false}
+function closeM(){if(S){S.getTracks().forEach(k=>k.stop());S=null}$('m').hidden=true}
+const X=`<div style="text-align:right"><button class="b2" onclick="closeM()">✕</button></div>`;
+
+function prof(i){const p=P[i];
+ ov(X+`<div class="row"><div class="av">${esc(ini(p.n))}</div><div><h2 style="margin:0">${esc(p.n)}</h2><div class="t2">${ICON[p.a]} ${esc(p.s)}</div></div></div>
+ <div class="ver">✅ ${t(5)}</div><div><span class="st">${stars(p.r)}</span> ${p.r.toFixed(1)}</div>
+ <h3>${x('Historial','Experience')}</h3><p class="t2">${x('Hospital / Firma / Estudio — 2018–2024 · Consultor independiente — 2024–hoy','Institution / Firm / Studio — 2018–2024 · Independent consultant — 2024–present')}</p>
+ <h3>${x('Portafolio','Portfolio')}</h3><div class="row"><div class="av" style="border-radius:10px;width:80px;height:60px">🖼️</div><div class="av" style="border-radius:10px;width:80px;height:60px">🖼️</div><div class="av" style="border-radius:10px;width:80px;height:60px">🖼️</div></div>
+ <h3>${x('Certificaciones','Certifications')}</h3><p class="t2">${x('Licencia profesional verificada · Cursos de actualización','Verified professional license · Continuing education')}</p>
+ <button class="b1" onclick="room(${i})">${p.o?'🚪 '+t(6):'📅 '+t(7)}</button>`)}
+function room(i){const p=P[i];
+ if(!p.o){ov(X+`<h3>📅 ${esc(p.n)}</h3><label class="f">${x('Fecha y hora','Date & time')}</label><input type="datetime-local" id="dt"><label class="f">Email</label><input type="email" id="em"><div class="row"><button class="b1" onclick="ov(X+'<h3>✅ ${x('Solicitud enviada','Request sent')}</h3>')">${t(7)}</button></div>`);return}
+ ov(X+`<h3>🚪 ${esc(p.n)}</h3><div class="vid"><video id="v" autoplay muted playsinline></video><span class="pill">${x('Tu cámara','Your camera')}</span></div>
+ <div class="row"><button class="b2" onclick="cam()">📷 ${x('Cámara','Camera')}</button><button class="b2" onclick="scr()">🖥️ ${x('Compartir pantalla','Share screen')}</button><label class="b2">📎 ${x('Documento','Document')}<input type="file" hidden onchange="up(this)"></label></div>
+ <div class="ch" id="ch"></div><div class="row"><input id="ci" style="flex:1" placeholder="${x('Escribe un mensaje…','Type a message…')}"><button class="b1" onclick="snd()">➤</button></div>
+ <button class="b1" onclick="rate(${i})">${t(16)}</button>
+ <p class="t2">${x('Sala de demostración: la videollamada entre dos personas requiere un servidor (WebRTC).','Demo room: two-party video requires a server (WebRTC).')}</p>`)}
+function cam(){navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(s=>{S=s;$('v').srcObject=s}).catch(()=>log(x('No se pudo acceder a la cámara.','Camera unavailable.')))}
+function scr(){navigator.mediaDevices.getDisplayMedia({video:true}).then(s=>{S=s;$('v').srcObject=s}).catch(()=>log(x('No se pudo compartir pantalla.','Screen share unavailable.')))}
+function log(s){const c=$('ch');c.insertAdjacentHTML('beforeend','<div>'+esc(s)+'</div>');c.scrollTop=1e9}
+function snd(){const v=$('ci').value.trim();if(v){log('👤 '+v);$('ci').value=''}}
+function up(el){if(el.files[0])log('📎 '+el.files[0].name)}
+function rate(i){let n=0;
+ ov(X+`<h3>⭐ ${esc(P[i].n)}</h3><div class="stars" id="sr">${[1,2,3,4,5].map(k=>`<button data-s="${k}">☆</button>`).join('')}</div><textarea id="co" rows="3" placeholder="${x('Comentario (opcional)','Comment (optional)')}"></textarea><div class="row"><button class="b1" onclick="sendR(${i})">OK</button></div>`);
+ $('sr').onclick=e=>{const k=+e.target.dataset.s;if(!k)return;R=k;[...$('sr').children].forEach((b,j)=>b.textContent=j<k?'★':'☆')}}
+
+let ADM='',R=0;
+async function api(u,m='GET',b,tk){const h={};if(tk)h.Authorization='Bearer '+tk;let body;if(b instanceof FormData)body=b;else if(b){h['Content-Type']='application/json';body=JSON.stringify(b)}
+ try{const r=await fetch(u,{method:m,headers:h,body});return {ok:r.ok,d:await r.json().catch(()=>({}))}}catch(e){return {ok:false,d:{error:'Network error'}}}}
+async function load(){const r=await api('/api/professionals');if(r.ok&&r.d.length){P=r.d;draw()}}
+function join(){ov(X+`<h2>${t(8)}</h2>
+ ${[['nm',x('Nombre completo','Full name')],['em','Email'],['pw',x('Contraseña (8+ caracteres)','Password (8+ chars)')],['sp',x('Especialidad','Specialty')],['in',x('Institución y año de egreso','Institution & graduation year')],['li',x('N.º de colegiatura / licencia','License number')]].map(([k,l])=>`<label class="f">${l}</label><input id="j${k}"${k==='pw'?' type="password"':''}>`).join('')}
+ <label class="f">${x('Área','Area')}</label><select id="jar">${[0,1,2,3,4].map(a=>`<option value="${a}">${ICON[a]} ${t(11+a)}</option>`).join('')}</select>
+ <label class="f">${x('Título y certificados (imagen o PDF)','Degree & certificates (image or PDF)')}</label><input type="file" id="jdocs" accept="image/*,.pdf" multiple>
+ <label class="f">${x('Documento de identidad con foto (verificación)','Photo ID (verification)')}</label><input type="file" id="jid" accept="image/*">
+ <label class="f">${x('Biografía','Biography')}</label><textarea id="jbi" rows="3"></textarea>
+ <p class="t2">⚠️ ${x('Un administrador revisará y aprobará tu perfil antes de hacerlo público.','An administrator will review and approve your profile before it goes public.')}</p>
+ <p class="t2" id="er"></p><button class="b1" onclick="sendJ()">${x('Enviar para revisión','Submit for review')}</button>`)}
+async function sendJ(){const f=new FormData();
+ [['nm','name'],['em','email'],['pw','password'],['sp','specialty'],['in','institution'],['li','license'],['bi','bio'],['ar','area']].forEach(([k,n])=>f.append(n,$('j'+k).value));
+ [...$('jdocs').files].forEach(F=>f.append('docs',F));if($('jid').files[0])f.append('idphoto',$('jid').files[0]);
+ const r=await api('/api/register','POST',f);
+ if(r.ok)ov(X+`<h3>✅ ${x('Enviado. Te avisaremos tras la revisión.','Submitted. We’ll notify you after review.')}</h3>`);else $('er').textContent=r.d.error||'Error'}
+function adm(){ov(X+`<h2>🔐 Admin</h2><label class="f">${x('Contraseña','Password')}</label><input type="password" id="pw" autocomplete="off"><p class="t2" id="er"></p><button class="b1" onclick="login()">${x('Entrar','Sign in')}</button>`)}
+async function login(){const r=await api('/api/admin/login','POST',{password:$('pw').value});if(r.ok){ADM=r.d.token;panel()}else $('er').textContent=r.d.error||'Error'}
+async function panel(){
+ const [a,b]=await Promise.all([api('/api/admin/stats','GET',0,ADM),api('/api/admin/pending','GET',0,ADM)]);
+ if(!a.ok){ADM='';return adm()}
+ const st=a.d,pe=b.d||[];
+ ov(X+`<h2>👔 Admin</h2><div class="row"><div class="card">${st.total}<br><span class="t2">${x('Perfiles','Profiles')}</span></div><div class="card">${st.online}<br><span class="t2">${t(2)}</span></div><div class="card">${st.pending}<br><span class="t2">${x('Pendientes','Pending')}</span></div></div>
+ <h3>⏳ ${x('Aprobaciones','Approvals')}</h3>${pe.length?`<table>${pe.map(p=>`<tr><td>${esc(p.name)}<br><span class="t2">${esc(p.specialty)} · ${esc(p.license)}<br>${esc(p.institution)}</span><br>${p.docs.map(d=>`<a href="#" onclick="doc(${d.id});return false">📄 ${d.kind}</a> `).join('')}</td><td><button class="b1" onclick="dec('approve',${p.id})">✔</button> <button class="b2" onclick="dec('reject',${p.id})">✕</button></td></tr>`).join('')}</table>`:`<p class="t2">${x('Nada pendiente.','Nothing pending.')}</p>`}`)}
+async function doc(id){const r=await fetch('/api/admin/doc/'+id,{headers:{Authorization:'Bearer '+ADM}});if(r.ok)window.open(URL.createObjectURL(await r.blob()))}
+async function dec(a,id){await api('/api/admin/'+a+'/'+id,'POST',0,ADM);load();panel()}
+async function sendR(i){const p=P[i];if(p.id&&R)await api('/api/reviews','POST',{prof_id:p.id,stars:R,comment:$('co').value});ov(X+`<h3>🙏 ${x('¡Gracias!','Thank you!')}</h3>`)}
+
+$('lg').onchange=e=>setLang(e.target.value);
+$('bj').onclick=join;$('ba').onclick=adm;
+$('m').onclick=e=>{if(e.target.id==='m')closeM()};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-a],[data-f],[data-v],[data-p]');if(!d)return;
+ const D=d.dataset;if(D.a!==undefined){area=+D.a;draw()}else if(D.f){flt=D.f;draw()}else if(D.v!==undefined)room(+D.v);else if(D.p!==undefined)prof(+D.p)});
+setLang(lang);load();
+</script>
+</body>
+</html>
